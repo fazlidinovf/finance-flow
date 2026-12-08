@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | FinanceFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-title">MENU</p>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="transactions.html" class="nav-link active">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="budget.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Budget</span>
+                </a>
+
+                <a href="savings.html" class="nav-link">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    <span>Savings</span>
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="profile">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-info">
+                    <h4>My Account</h4>
+                    <p>Personal Finance</p>
+                </div>
+
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <h1>Transactions</h1>
+                    <p>Manage and track all your transactions</p>
+                </div>
+
+                <div class="topbar-right">
+                    <button class="notification-btn">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="topbar-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>My Finance</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Transactions Content -->
+            <section class="transactions-content">
+
+                <!-- Summary -->
+                <div class="transactions-summary">
+
+                    <div class="dashboard-card transaction-summary-card">
+                        <div class="summary-card-info">
+                            <p>Total Transactions</p>
+                            <h2 id="totalTransactions">0</h2>
+                        </div>
+
+                        <div class="summary-icon">
+                            <i class="fa-solid fa-list"></i>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card transaction-summary-card">
+                        <div class="summary-card-info">
+                            <p>Total Income</p>
+                            <h2 id="transactionsIncome">$0.00</h2>
+                        </div>
+
+                        <div class="summary-icon income-icon">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card transaction-summary-card">
+                        <div class="summary-card-info">
+                            <p>Total Expenses</p>
+                            <h2 id="transactionsExpense">$0.00</h2>
+                        </div>
+
+                        <div class="summary-icon expense-icon">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Transactions List -->
+                <div class="dashboard-card transactions-list-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>All Transactions</h2>
+                            <p>View and manage your financial activity</p>
+                        </div>
+
+                        <button class="add-transaction-btn" id="addTransactionBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Transaction
+                        </button>
+                    </div>
+
+                    <!-- Search and Filters -->
+                    <div class="transactions-toolbar">
+
+                        <div class="transaction-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="text"
+                                id="transactionSearch"
+                                placeholder="Search transactions..."
+                            >
+                        </div>
+
+                        <div class="transaction-filters">
+
+                            <select id="transactionTypeFilter">
+                                <option value="all">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+
+                            <select id="transactionCategoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="food">Food</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="transport">Transport</option>
+                                <option value="salary">Salary</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="other">Other</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Table -->
+                    <div class="transactions-table-wrapper">
+
+                        <table class="transactions-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionsTableBody">
+
+                                <!-- JavaScript will add transactions here -->
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="transactions-empty-state" id="transactionsEmpty">
+                            <i class="fa-solid fa-receipt"></i>
+                            <h3>No transactions yet</h3>
+                            <p>Your transactions will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

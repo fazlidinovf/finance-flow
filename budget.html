@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget | FinanceFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-title">MENU</p>
+
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="transactions.html" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="budget.html" class="nav-link active">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Budget</span>
+                </a>
+
+                <a href="savings.html" class="nav-link">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    <span>Savings</span>
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <!-- Profile -->
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-info">
+                    <h4>My Account</h4>
+                    <p>Personal Finance</p>
+                </div>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <h1>Budget</h1>
+                    <p>Plan your spending and manage your budget</p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="notification-btn" type="button">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="topbar-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>My Finance</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Budget Content -->
+            <section class="budget-content">
+
+                <!-- Budget Overview -->
+                <div class="budget-overview">
+
+                    <div class="dashboard-card budget-overview-card">
+
+                        <div class="budget-overview-info">
+                            <p>Total Budget</p>
+                            <h2 id="totalBudget">$0.00</h2>
+                            <span>Monthly budget limit</span>
+                        </div>
+
+                        <div class="budget-overview-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card budget-overview-card">
+
+                        <div class="budget-overview-info">
+                            <p>Total Spent</p>
+                            <h2 id="totalSpent">$0.00</h2>
+                            <span>Amount spent this month</span>
+                        </div>
+
+                        <div class="budget-overview-icon spent-icon">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card budget-overview-card">
+
+                        <div class="budget-overview-info">
+                            <p>Remaining Budget</p>
+                            <h2 id="remainingBudget">$0.00</h2>
+                            <span>Money left to spend</span>
+                        </div>
+
+                        <div class="budget-overview-icon remaining-icon">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Budget Progress -->
+                <div class="dashboard-card budget-progress-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Monthly Budget Progress</h2>
+                            <p>Track how much of your budget you have used</p>
+                        </div>
+
+                        <select id="budgetPeriod">
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+
+                    <div class="budget-progress-info">
+                        <div>
+                            <span>Budget Used</span>
+                            <strong id="budgetPercentage">0%</strong>
+                        </div>
+
+                        <div class="budget-progress-bar">
+                            <div id="budgetProgressFill"></div>
+                        </div>
+
+                        <p id="budgetProgressText">
+                            Start tracking your spending
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Category Budgets -->
+                <div class="dashboard-card category-budgets-card">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Category Budgets</h2>
+                            <p>Manage your spending limits by category</p>
+                        </div>
+
+                        <button class="add-budget-btn" id="addBudgetBtn" type="button">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Budget
+                        </button>
+
+                    </div>
+
+                    <div class="category-budget-list" id="categoryBudgetList">
+
+                        <!-- JavaScript will add category budgets here -->
+
+                    </div>
+
+                    <div class="budget-empty-state" id="budgetEmpty">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>No budgets created yet</h3>
+                        <p>Create your first category budget to start tracking your spending.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

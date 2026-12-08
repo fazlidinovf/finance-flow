@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <h2>Finance<span>Flow</span></h2>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-title">MENU</p>
+
+                <a href="index.html" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="analytics.html" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="transactions.html" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="budget.html" class="nav-link">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Budget</span>
+                </a>
+
+                <a href="savings.html" class="nav-link">
+                     <i class="fa-solid fa-sack-dollar"></i>
+                    <span>Savings</span>
+                </a>
+
+                <p class="nav-title">GENERAL</p>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="profile-avatar">U</div>
+
+                    <div class="profile-info">
+                        <h4>User</h4>
+                        <p>Personal Account</p>
+                    </div>
+
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-btn" type="button">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+                    <div class="topbar-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>My Overview</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+
+                    <!-- Total Balance -->
+                    <div class="summary-card balance-card">
+
+                        <div class="card-top">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <span class="card-label">Total Balance</span>
+                        </div>
+
+                        <h2 id="totalBalance">0 UZS</h2>
+
+                        <p>Your current balance</p>
+
+                    </div>
+
+                    <!-- Total Income -->
+                    <div class="summary-card income-card">
+
+                        <div class="card-top">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+
+                            <span class="card-label">Total Income</span>
+                        </div>
+
+                        <h2 id="totalIncome">0 UZS</h2>
+
+                        <p>Total money received</p>
+
+                    </div>
+
+                    <!-- Total Expense -->
+                    <div class="summary-card expense-card">
+
+                        <div class="card-top">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+
+                            <span class="card-label">Total Expense</span>
+                        </div>
+
+                        <h2 id="totalExpense">0 UZS</h2>
+
+                        <p>Total money spent</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Charts Section -->
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-card chart-card">
+
+                        <div class="section-header">
+                            <div>
+                                <h3>Income & Expense</h3>
+                                <p>Your financial activity</p>
+                            </div>
+
+                            <select id="chartPeriod">
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-placeholder" id="incomeExpenseChart">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <p>Chart will appear here</p>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-card overview-card">
+
+                        <div class="section-header">
+                            <div>
+                                <h3>Financial Overview</h3>
+                                <p>Your money summary</p>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Income</span>
+                            <strong id="overviewIncome">0 UZS</strong>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Expense</span>
+                            <strong id="overviewExpense">0 UZS</strong>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Balance</span>
+                            <strong id="overviewBalance">0 UZS</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-card recent-card">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your latest financial activity</p>
+                        </div>
+
+                        <a href="transactions.html" class="view-all">
+                            View All
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div id="recentTransactions">
+
+                        <div class="empty-state">
+                            <i class="fa-solid fa-receipt"></i>
+                            <p>No transactions yet</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
